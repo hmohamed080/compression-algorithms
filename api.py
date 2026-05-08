@@ -16,7 +16,7 @@ app = FastAPI(title="Compression Algorithms Engine", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:3003", "http://localhost:3003", "http://127.0.0.1:3000", "http://localhost:3000"],
+    allow_origins=["http://127.0.0.1:3003", "http://localhost:3003", "http://127.0.0.1:3000", "http://localhost:3000", "https://compression-algorithms-three.vercel.app/"],
     allow_origin_regex=r"https?://(127\.0\.0\.1|localhost):\d+",
     allow_credentials=True,
     allow_methods=["*"],
