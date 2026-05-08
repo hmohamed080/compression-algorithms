@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Virtual Environments
+venv/
+env/
+.env
+.venv/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific ignores
+tests/.pytest_cache/
+.uv-cache/
+.uv-python/
+
+# AI Agents & Assistants
+.agents/
+.claude/
+CLAUDE.md
+RULES.md
+skills-lock.json
+.cursorrules
+.cursor/
+
+# Logs
+*.log
+
+# Next.js & Node
+node_modules/
+.next/
+out/
+build/
+.env*.local
+*.tsbuildinfo

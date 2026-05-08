@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ──────────────────────────────────────────── */
+:root {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Palette — hex approximations of OKLCH targets */
+  --color-stone: #F9F8F4;       /* oklch(98% 0.006 60)   */
+  --color-ink: #1B1B23;         /* oklch(12% 0.01 260)   */
+  --color-graphite: #64647A;    /* oklch(42% 0.008 260)  */
+  --color-fog: #DCDCE4;         /* oklch(88% 0.007 260)  */
+  --color-surface: #F3F2EE;     /* oklch(96% 0.006 60)   */
+  --color-indigo: #3B4EC2;      /* oklch(44% 0.16 252)   */
+  --color-indigo-deep: #2D3E9E;
+  --color-indigo-subtle: #EEF0FF;
+
+  /* Spacing — 4pt base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  font-optical-sizing: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-stone);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Typography ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Tabular nums for all measurement data */
+.tabular-nums,
+.metric-value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ─── Focus ──────────────────────────────────────────────────── */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-fog);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-graphite); }
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.code-block {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-fog);
+  border-radius: 6px;
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+  overflow-x: auto;
+}
+
+.category-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--color-fog);
+  color: var(--color-graphite);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.category-chip--entropy {
+  border-color: #BBC0F0;
+  color: var(--color-indigo);
+  background: var(--color-indigo-subtle);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-fog);
+}
+
+/* ─── Reduced motion: disable all Framer Motion ─────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-framer-motion] *,
+  [data-framer-motion] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
